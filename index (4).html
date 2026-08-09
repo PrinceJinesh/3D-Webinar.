@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield X - AI-Powered Cyber Security</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-dark: #050709;
+            --color-darker: #0b0e15;
+            --color-darkest: #11131a;
+            --color-lime: #a2fa3a;
+            --color-text-primary: #ffffff;
+            --color-text-secondary: #c0cab0;
+            --color-border: rgba(65, 74, 53, 0.2);
+            --color-accent-cyan: #9eefff;
+            --color-accent-red: #ffb4ab;
+            --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-display: 'Space Grotesk', 'Arial', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(90deg, var(--color-dark) 0%, var(--color-dark) 100%);
+            color: var(--color-text-primary);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        /* ===== TOP NAVIGATION BAR ===== */
+        .topnav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            height: 57px;
+            background: rgba(17, 19, 26, 0.6);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--color-border);
+            box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .topnav-container {
+            width: 100%;
+            max-width: 1440px;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 56px;
+        }
+
+        .topnav-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 24px;
+            font-weight: bold;
+            font-family: var(--font-display);
+        }
+
+        .topnav-logo svg {
+            width: 16px;
+            height: 20px;
+        }
+
+        .topnav-menu {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            flex: 1;
+            margin-left: 60px;
+        }
+
+        .topnav-menu a {
+            color: var(--color-text-secondary);
+            font-size: 16px;
+            white-space: nowrap;
+        }
+
+        .topnav-menu a:hover {
+            color: var(--color-lime);
+        }
+
+        .topnav-btn {
+            background: var(--color-lime);
+            color: #0f2000;
+            padding: 8px 24px;
+            border-radius: 2px;
+            font-weight: 500;
+            font-size: 16px;
+            white-space: nowrap;
+        }
+
+        .topnav-btn:hover {
+            background: #b8ff52;
+            transform: translateY(-2px);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            margin-top: 57px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 80px 40px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1440px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .hero-badge {
+            background: rgba(162, 250, 58, 0.1);
+            border: 1px solid rgba(162, 250, 58, 0.3);
+            border-radius: 12px;
+            padding: 5px 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            width: fit-content;
+        }
+
+        .hero-badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--color-lime);
+            border-radius: 12px;
+        }
+
+        .hero-badge-text {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--color-lime);
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(32px, 8vw, 48px);
+            font-weight: bold;
+            letter-spacing: -0.96px;
+            line-height: 1.1;
+        }
+
+        .hero-title-highlight {
+            color: var(--color-lime);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-title-highlight::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(162, 250, 58, 0.5);
+            border-radius: 2px;
+            filter: blur(2px);
+        }
+
+        .hero-desc {
+            font-size: 18px;
+            color: var(--color-text-secondary);
+            max-width: 576px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--color-lime);
+            color: #0f2000;
+            padding: 12.5px 32px;
+            border-radius: 2px;
+            font-family: var(--font-mono);
+            font-size: 16px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+        }
+
+        .btn-primary:hover {
+            background: #b8ff52;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(158, 239, 255, 0.05);
+            border: 1px solid rgba(158, 239, 255, 0.5);
+            color: var(--color-text-primary);
+            padding: 13px 33px;
+            border-radius: 2px;
+            font-family: var(--font-mono);
+            font-size: 16px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(158, 239, 255, 0.1);
+            border-color: rgba(158, 239, 255, 0.7);
+            transform: translateY(-2px);
+        }
+
+        .btn-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-social {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .hero-avatars {
+            display: flex;
+            align-items: center;
+            gap: -8px;
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 12px;
+            border: 2px solid var(--color-darkest);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-darkest);
+            margin-right: -8px;
+        }
+
+        .avatar:last-child {
+            margin-right: 0;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-social-text {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.6px;
+            color: var(--color-text-secondary);
+        }
+
+        /* ===== DASHBOARD VISUALIZATION ===== */
+        .hero-right {
+            position: relative;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dashboard {
+            background: #191b22;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 25px;
+            width: 470px;
+            height: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            overflow: hidden;
+            position: relative;
+            opacity: 0.7;
+        }
+
+        .dashboard::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(69, 230, 255, 0), rgba(69, 230, 255, 0.8), rgba(69, 230, 255, 0));
+            box-shadow: 0px 0px 10px 0px rgba(69, 230, 255, 0.5);
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 17px;
+            border-bottom: 1px solid rgba(65, 74, 53, 0.2);
+        }
+
+        .dashboard-title {
+            font-family: var(--font-mono);
+            font-size: 16px;
+            color: var(--color-text-primary);
+            font-weight: 500;
+        }
+
+        .dashboard-status {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .status-icon {
+            width: 11.667px;
+            height: 11.667px;
+        }
+
+        .status-text {
+            font-family: var(--font-mono);
+            font-size: 16px;
+            color: var(--color-lime);
+            font-weight: 500;
+        }
+
+        .dashboard-body {
+            flex: 1;
+            display: flex;
+            gap: 16px;
+            overflow: hidden;
+        }
+
+        .dashboard-card {
+            background: var(--color-darkest);
+            border: 1px solid var(--color-border);
+            border-radius: 2px;
+            padding: 17px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 17px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-number {
+            font-family: var(--font-display);
+            font-size: 36px;
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        .card-number.success {
+            color: var(--color-lime);
+        }
+
+        .card-number.warning {
+            color: var(--color-accent-red);
+        }
+
+        .card-label {
+            font-family: var(--font-mono);
+            font-size: 16px;
+            color: var(--color-text-secondary);
+            font-weight: 500;
+        }
+
+        .card-icon {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 38px;
+            height: 42px;
+            opacity: 0.3;
+        }
+
+        /* ===== FORM SECTION ===== */
+        .form-section {
+            background: var(--color-darker);
+            border-top: 1px solid var(--color-border);
+            padding: 80px 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 600px;
+        }
+
+        .form-container {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(17, 19, 26, 0.4);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .form-title {
+            font-family: var(--font-display);
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--color-text-primary);
+        }
+
+        .form-desc {
+            font-size: 16px;
+            color: var(--color-text-secondary);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-label {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            color: var(--color-text-secondary);
+        }
+
+        .form-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-border);
+            border-radius: 4px;
+            padding: 12px 16px;
+            color: var(--color-text-primary);
+            font-family: inherit;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-input::placeholder {
+            color: rgba(192, 202, 176, 0.5);
+        }
+
+        .form-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--color-lime);
+            box-shadow: 0 0 0 2px rgba(162, 250, 58, 0.1);
+        }
+
+        .form-input.error {
+            border-color: var(--color-accent-red);
+            background: rgba(255, 180, 171, 0.05);
+        }
+
+        .form-error {
+            font-size: 12px;
+            color: var(--color-accent-red);
+            display: none;
+        }
+
+        .form-error.show {
+            display: block;
+        }
+
+        .form-submit {
+            background: var(--color-lime);
+            color: #0f2000;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 16px;
+            font-weight: 500;
+            margin-top: 16px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .form-submit:hover:not(:disabled) {
+            background: #b8ff52;
+            transform: translateY(-2px);
+        }
+
+        .form-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .form-message {
+            padding: 12px 16px;
+            border-radius: 4px;
+            font-size: 14px;
+            text-align: center;
+            display: none;
+        }
+
+        .form-message.success {
+            background: rgba(162, 250, 58, 0.1);
+            color: var(--color-lime);
+            border: 1px solid rgba(162, 250, 58, 0.3);
+            display: block;
+        }
+
+        .form-message.error {
+            background: rgba(255, 180, 171, 0.1);
+            color: var(--color-accent-red);
+            border: 1px solid rgba(255, 180, 171, 0.3);
+            display: block;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--color-darker);
+            border-top: 1px solid var(--color-border);
+            padding: 33px 40px 32px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .footer-container {
+            max-width: 1440px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .footer-section {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .footer-brand-icon {
+            width: 16px;
+            height: 20px;
+        }
+
+        .footer-brand-text {
+            font-family: var(--font-display);
+            font-size: 24px;
+            font-weight: 500;
+            color: var(--color-text-primary);
+        }
+
+        .footer-copyright {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.6px;
+            color: var(--color-text-secondary);
+            line-height: 1.4;
+        }
+
+        .footer-title {
+            font-family: var(--font-mono);
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--color-text-primary);
+        }
+
+        .footer-link {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.6px;
+            color: var(--color-text-secondary);
+            opacity: 0.8;
+        }
+
+        .footer-link:hover {
+            color: var(--color-lime);
+            opacity: 1;
+        }
+
+        /* ===== LOADING SPINNER ===== */
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(15, 32, 0, 0.3);
+            border-top-color: #0f2000;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-right {
+                height: 400px;
+            }
+
+            .dashboard {
+                width: 100%;
+                max-width: 450px;
+                height: auto;
+            }
+
+            .topnav-menu {
+                display: none;
+            }
+
+            .topnav-btn {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 20px;
+                margin-top: 57px;
+            }
+
+            .hero-title {
+                font-size: clamp(24px, 6vw, 36px);
+            }
+
+            .hero-desc {
+                font-size: 16px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .form-section {
+                padding: 60px 20px;
+                min-height: auto;
+            }
+
+            .form-container {
+                padding: 30px 20px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .topnav-container {
+                padding: 0 20px;
+            }
+
+            .dashboard {
+                padding: 20px;
+                width: 100%;
+            }
+
+            .dashboard-card {
+                padding: 12px;
+            }
+
+            .card-number {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 24px;
+            }
+
+            .hero-desc {
+                font-size: 14px;
+            }
+
+            .form-container {
+                padding: 20px;
+                border: none;
+                background: transparent;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                font-size: 14px;
+                padding: 10px 20px;
+            }
+
+            .topnav-logo {
+                font-size: 18px;
+            }
+
+            .footer-brand-text {
+                font-size: 20px;
+            }
+
+            .hero-social {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- TOP NAVIGATION BAR -->
+    <nav class="topnav">
+        <div class="topnav-container">
+            <div class="topnav-logo">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L2 17C2 20.866 12 22 12 22C12 22 22 20.866 22 17V7L12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+                CyberShield X
+            </div>
+            <div class="topnav-menu">
+                <a href="javascript:void(0)" onclick="scrollToForm()">Features</a>
+                <a href="javascript:void(0)" onclick="scrollToForm()">How It Works</a>
+                <a href="javascript:void(0)" onclick="scrollToForm()">Technology</a>
+                <a href="javascript:void(0)" onclick="scrollToForm()">Reviews</a>
+                <a href="javascript:void(0)" onclick="scrollToForm()">FAQ</a>
+            </div>
+            <button class="topnav-btn" onclick="scrollToForm()">Get Protected</button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-bg">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1840' height='1195'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23a2fa3a;stop-opacity:0.1' /%3E%3Cstop offset='100%25' style='stop-color:%234568ff;stop-opacity:0.05' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1840' height='1195' fill='url(%23grad)'/%3E%3C/svg%3E" alt="">
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-left">
+                <div class="hero-badge">
+                    <div class="hero-badge-dot"></div>
+                    <span class="hero-badge-text">AI-Powered Cybersecurity</span>
+                </div>
+
+                <div>
+                    <h1 class="hero-title">Stay Ahead of Every <span class="hero-title-highlight">Cyber Threat.</span></h1>
+                </div>
+
+                <p class="hero-desc">
+                    Empower your digital sovereignty with autonomous threat detection, real-time analytics, and uncompromising precision.
+                </p>
+
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="scrollToForm()">Explore CyberShield X</button>
+                    <button class="btn-secondary" onclick="scrollToForm()">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                            <path d="M10 8L14 12L10 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        See How It Works
+                    </button>
+                </div>
+
+                <div class="hero-social">
+                    <div class="hero-avatars">
+                        <div class="avatar">
+                            <svg viewBox="0 0 32 32" fill="currentColor"><circle cx="16" cy="16" r="16" fill="#a2fa3a" opacity="0.2"/><circle cx="16" cy="11" r="3" fill="#0f2000"/><path d="M16 16C19.314 16 22 18.686 22 22V32H10V22C10 18.686 12.686 16 16 16Z" fill="#0f2000"/></svg>
+                        </div>
+                        <div class="avatar">
+                            <svg viewBox="0 0 32 32" fill="currentColor"><circle cx="16" cy="16" r="16" fill="#4568ff" opacity="0.2"/><circle cx="16" cy="11" r="3" fill="#4568ff"/><path d="M16 16C19.314 16 22 18.686 22 22V32H10V22C10 18.686 12.686 16 16 16Z" fill="#4568ff"/></svg>
+                        </div>
+                        <div class="avatar">
+                            <svg viewBox="0 0 32 32" fill="currentColor"><circle cx="16" cy="16" r="16" fill="#ffb4ab" opacity="0.2"/><circle cx="16" cy="11" r="3" fill="#ffb4ab"/><path d="M16 16C19.314 16 22 18.686 22 22V32H10V22C10 18.686 12.686 16 16 16Z" fill="#ffb4ab"/></svg>
+                        </div>
+                    </div>
+                    <span class="hero-social-text">Trusted by 5,000+ SOC analysts</span>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="dashboard">
+                    <div class="dashboard-header">
+                        <span class="dashboard-title">System Status</span>
+                        <div class="dashboard-status">
+                            <svg class="status-icon" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="6" cy="6" r="5.5" fill="#a2fa3a"/>
+                            </svg>
+                            <span class="status-text">Optimal</span>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-body">
+                        <div class="dashboard-card">
+                            <div class="card-number success">94</div>
+                            <div class="card-label">Security Score</div>
+                            <svg class="card-icon" viewBox="0 0 38 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M19 2L5 9V18C5 28 19 40 19 40C19 40 33 28 33 18V9L19 2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                <path d="M14 22L18 26L25 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-number warning">12</div>
+                            <div class="card-label">Threats Detected</div>
+                            <svg class="card-icon" viewBox="0 0 38 41" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M19 2L5 9V18C5 28 19 40 19 40C19 40 33 28 33 18V9L19 2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                                <circle cx="19" cy="21" r="2" fill="currentColor"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORM SECTION -->
+    <section class="form-section">
+        <div class="form-container">
+            <h2 class="form-title">Get Your Free Audit</h2>
+            <p class="form-desc">Complete the form below and we'll analyze your security posture for just ₹1.</p>
+
+            <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label class="form-label" for="name">Full Name</label>
+                    <input 
+                        type="text" 
+                        id="name" 
+                        name="name" 
+                        class="form-input" 
+                        placeholder="Your full name"
+                        required
+                    >
+                    <span class="form-error" id="nameError">Name is required</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        class="form-input" 
+                        placeholder="your@email.com"
+                        required
+                    >
+                    <span class="form-error" id="emailError">Valid email is required</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="phone">Phone Number</label>
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        name="phone" 
+                        class="form-input" 
+                        placeholder="+91 9876543210"
+                        required
+                    >
+                    <span class="form-error" id="phoneError">Phone number is required</span>
+                </div>
+
+                <div class="form-message" id="formMessage"></div>
+
+                <button type="submit" class="form-submit" id="submitBtn">
+                    <span id="submitText">Submit & Continue to Payment</span>
+                    <span id="submitSpinner" class="loading-spinner" style="display: none;"></span>
+                </button>
+            </form>
+
+            <p style="text-align: center; font-size: 12px; color: var(--color-text-secondary); margin-top: 16px;">
+                After submission, you'll be redirected to complete your ₹1 security audit.
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <div class="footer-brand">
+                    <svg class="footer-brand-icon" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 1L1 5V14C1 18.866 8 20 8 20C8 20 15 18.866 15 14V5L8 1Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    </svg>
+                    <div class="footer-brand-text">CyberShield X</div>
+                </div>
+                <p class="footer-copyright">© 2024 CyberShield X. All rights reserved.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3 class="footer-title">Product</h3>
+                <a href="#" class="footer-link">Features</a>
+                <a href="#" class="footer-link">Security</a>
+                <a href="#" class="footer-link">API</a>
+            </div>
+
+            <div class="footer-section">
+                <h3 class="footer-title">Resources</h3>
+                <a href="#" class="footer-link">Documentation</a>
+                <a href="#" class="footer-link">Blog</a>
+                <a href="#" class="footer-link">Support</a>
+            </div>
+
+            <div class="footer-section">
+                <h3 class="footer-title">Company</h3>
+                <a href="#" class="footer-link">About Us</a>
+                <a href="#" class="footer-link">Careers</a>
+                <a href="#" class="footer-link">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Google Apps Script URL
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwNhibtwbV30CeFWEVslXOkEBdPt_vomzkF_X4Rkg4884v3SAMCDJNtgGGFCpzMYYEY/exec";
+        
+        // Payment URL
+        const PAYMENT_URL = "https://payments.cashfree.com/forms/getaudit";
+
+        // Smooth scroll function compatible with file:// protocol
+        function scrollToForm() {
+            const formSection = document.querySelector('.form-section');
+            const formInput = document.querySelector('#name');
+            
+            if (formSection) {
+                const scrollTop = formSection.offsetTop - 100;
+                window.scrollTo({
+                    top: scrollTop,
+                    behavior: 'smooth'
+                });
+                
+                // Focus on first input after scroll
+                setTimeout(() => {
+                    if (formInput) {
+                        formInput.focus();
+                    }
+                }, 600);
+            }
+        }
+
+        // Form validation
+        function validateForm() {
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+
+            let isValid = true;
+
+            // Validate name
+            if (!name) {
+                document.getElementById('nameError').classList.add('show');
+                document.getElementById('name').classList.add('error');
+                isValid = false;
+            } else {
+                document.getElementById('nameError').classList.remove('show');
+                document.getElementById('name').classList.remove('error');
+            }
+
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email || !emailRegex.test(email)) {
+                document.getElementById('emailError').classList.add('show');
+                document.getElementById('email').classList.add('error');
+                isValid = false;
+            } else {
+                document.getElementById('emailError').classList.remove('show');
+                document.getElementById('email').classList.remove('error');
+            }
+
+            // Validate phone
+            if (!phone) {
+                document.getElementById('phoneError').classList.add('show');
+                document.getElementById('phone').classList.add('error');
+                isValid = false;
+            } else {
+                document.getElementById('phoneError').classList.remove('show');
+                document.getElementById('phone').classList.remove('error');
+            }
+
+            return isValid;
+        }
+
+        // Handle form submission
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            // Validate
+            if (!validateForm()) {
+                showError('Please fill in all fields correctly');
+                return;
+            }
+
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+
+            // Disable button and show loading
+            const submitBtn = document.getElementById('submitBtn');
+            const submitText = document.getElementById('submitText');
+            const submitSpinner = document.getElementById('submitSpinner');
+
+            submitBtn.disabled = true;
+            submitText.style.display = 'none';
+            submitSpinner.style.display = 'inline-block';
+
+            // Build URL with parameters
+            const url = SCRIPT_URL + "?" + new URLSearchParams({
+                name,
+                email,
+                phone
+            });
+
+            // Submit to Google Apps Script
+            fetch(url, {
+                method: "GET",
+                mode: "no-cors"
+            })
+            .then(() => {
+                showSuccess('Your details have been submitted successfully. Redirecting to payment...');
+                
+                // Clear form
+                document.getElementById('contactForm').reset();
+
+                // Redirect to payment after 2 seconds
+                setTimeout(() => {
+                    window.location.href = PAYMENT_URL;
+                }, 2000);
+            })
+            .catch(() => {
+                showError('Something went wrong. Please try again.');
+                submitBtn.disabled = false;
+                submitText.style.display = 'inline';
+                submitSpinner.style.display = 'none';
+            });
+        }
+
+        // Show success message
+        function showSuccess(message) {
+            const formMessage = document.getElementById('formMessage');
+            formMessage.textContent = message;
+            formMessage.className = 'form-message success';
+        }
+
+        // Show error message
+        function showError(message) {
+            const formMessage = document.getElementById('formMessage');
+            formMessage.textContent = message;
+            formMessage.className = 'form-message error';
+        }
+
+        // Clear error on input focus
+        document.getElementById('name').addEventListener('focus', function() {
+            document.getElementById('nameError').classList.remove('show');
+            this.classList.remove('error');
+        });
+
+        document.getElementById('email').addEventListener('focus', function() {
+            document.getElementById('emailError').classList.remove('show');
+            this.classList.remove('error');
+        });
+
+        document.getElementById('phone').addEventListener('focus', function() {
+            document.getElementById('phoneError').classList.remove('show');
+            this.classList.remove('error');
+        });
+    </script>
+</body>
+</html>
